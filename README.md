@@ -1,4 +1,3 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/BdrW_bK5)
 # Week 1 Challenge: Chain Lens
 
 Build a CLI tool that turns a raw Bitcoin transaction into a precise, machine-checkable JSON report, and a web visualizer (built on top of the same logic) that explains the transaction to non-technical users with diagrams, annotations, and friendly language.
@@ -418,32 +417,6 @@ The public fixtures are examples only; the evaluator will run a broad set of add
 
 ---
 
-## Acceptance criteria (definitive)
-
-- `cli.sh` succeeds on all provided fixtures
-- CLI JSON report matches the required schema and rules (txid/wtxid, vbytes/weight, fees, script classification, warnings, timelocks, script disassembly, segwit savings)
-- Web app launches via `web.sh` and serves the required API (`/api/health`, `/api/analyze`)
-- Errors are returned as structured JSON with non-empty `error.code` and `error.message`
-- Demo video link is included in `demo.md` at the repository root (the file should contain only the link):
-  - **Where to upload:** YouTube, Loom, or Google Drive. The link must be viewable by evaluators without requesting access (public or unlisted is fine; no "request access" links).
-  - **What to record:** a screen recording of your **web UI** walkthrough (no code walkthrough; don't spend time scrolling through source files).
-  - **What to demonstrate:** use your UI to analyze **one** real transaction or provided fixture and visually point to the parts as you explain them.
-  - **How to explain:** speak as if to a non-technical person who has never seen Bitcoin before; use simple language and define terms as you introduce them.
-  - **Topics your walkthrough must cover (using the UI):**
-    - what a transaction "is" at a high level (moving value by spending old outputs and creating new outputs)
-    - inputs (what is being spent) and outputs (who is receiving)
-    - fee and fee rate (why it exists; inputs minus outputs)
-    - weight/vbytes (why transaction "size" matters for fees)
-    - SegWit vs legacy at a high level (where witness data fits; what changes between txid and wtxid)
-    - script/address types shown in your UI (P2PKH / P2SH / P2WPKH / P2WSH / P2TR / OP_RETURN) and what they mean in plain terms
-    - RBF signaling: what it means for a transaction to be replaceable, and how nSequence controls it
-    - timelocks: absolute vs relative, and what they prevent
-    - SegWit discount visualization: a side-by-side or overlay showing actual weight vs hypothetical legacy weight
-    - any warnings your UI shows (e.g., dust, high fee, unknown script, RBF)
-  - **Hard limit:** the video must be strictly **less than 2 minutes** long.
-
----
-
 ## Hidden fixture categories
 
 The evaluator will test with fixtures covering (but not limited to) the following scenarios. You do not need to create these fixtures yourself, but your implementation must handle all of them correctly:
@@ -470,34 +443,3 @@ The evaluator will test with fixtures covering (but not limited to) the followin
 - A block with undo data containing raw scripts (nSize >= 6)
 - Transaction with all inputs having disabled relative timelocks (bit 31 set)
 - Transaction mixing RBF-signaling and non-signaling inputs
-
----
-
-## Evaluation criteria
-
-Evaluation happens in two phases:
-
-### Phase 1: Automated evaluation (before deadline)
-
-- **CLI correctness:** your `cli.sh` will be run against all public fixtures.
-- **Block parsing:** block-mode invocations will be tested with real mainnet block files.
-- **Web health check:** `web.sh` must start successfully and respond to `GET /api/health` with `200 { "ok": true }`.
-- **Error handling:** invalid inputs must produce structured error JSON (`{ "ok": false, "error": { "code": "...", "message": "..." } }`) and exit code `1`.
-
-### Phase 2: Manual evaluation (after deadline)
-
-- **Hidden fixtures:** your CLI will be tested against a broad set of hidden fixtures covering the scenarios listed above.
-- **Web UI quality:** clarity of explanations, visual design, diagrams, and how well the UI teaches non-technical users about Bitcoin transactions.
-- **Demo video:** evaluated for coverage of required topics, clarity of explanation, and adherence to the 2-minute time limit.
-- **Code quality:** readability, structure, and appropriate use of abstractions.
-
----
-
-## Plagiarism policy
-
-- All submitted code must be your own original work. You may use AI coding assistants (e.g. GitHub Copilot, ChatGPT, Claude) as tools, but you must understand and be able to explain every part of your submission.
-- Copying code from other participants' submissions (current or past cohorts) is strictly prohibited.
-- Using open-source libraries and referencing public documentation (BIPs, Bitcoin wiki, Stack Exchange, etc.) is encouraged — that is research, not plagiarism.
-- Submissions will be checked for similarity against other participants. If two or more submissions share substantially identical logic or structure beyond what would arise from following the spec, all involved submissions may be disqualified.
-- If you are unsure whether something counts as plagiarism, ask before submitting.
-
