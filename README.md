@@ -368,9 +368,6 @@ Emit warning codes when:
 
 - Provide a **single-page transaction visualizer** that can analyze a fixture transaction and explain it in plain English.
 - Use visuals: diagrams, annotations, callouts, color-coding, etc.
-
-Recommended UX (not strictly required, but strongly encouraged):
-
 - A "story" view: **What happened?** -> **Who paid whom?** -> **What did it cost?** -> **Is anything risky?**
 - A visual graph:
   - Inputs on the left, outputs on the right, arrows connecting the "value flow"
