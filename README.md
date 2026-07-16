@@ -8,13 +8,11 @@ This is a protocol-focused challenge: you are expected to lean on your understan
 
 ## Assumptions / scope
 
-- You do **not** need to validate signatures or execute scripts. This challenge is about parsing + accounting + classification.
-- You may assume fixtures provide all required prevouts. You don't need to connect to a node or external API to fetch missing data.
+- This challenge is about parsing + accounting + classification.
+- Assume fixtures provide all required prevouts. Don't need to connect to a node or external API to fetch missing data.
 - `network` will be `mainnet` for Week 1 evaluation.
 
 ## Deliverables
-
-You must ship **both**:
 
 1. **CLI analyzer** (machine-checkable correctness).
 2. **Web transaction visualizer** (human-friendly explanation + graphics).
@@ -22,8 +20,6 @@ You must ship **both**:
 ---
 
 ## Required repo interface
-
-Your repository must include these scripts:
 
 ### 1) `cli.sh`
 
@@ -366,17 +362,12 @@ Emit warning codes when:
 - `UNKNOWN_OUTPUT_SCRIPT`: any output has `script_type == "unknown"`
 - `RBF_SIGNALING`: if `rbf_signaling` is `true`
 
-You may add more warnings, but these codes must be present when applicable.
-
 ---
 
 ## Web visualizer requirements (candidate-facing)
 
-Your web app must:
-
 - Provide a **single-page transaction visualizer** that can analyze a fixture transaction and explain it in plain English.
 - Use visuals: diagrams, annotations, callouts, color-coding, etc.
-- Make it understandable for non-technical users (avoid jargon or define it inline).
 
 Recommended UX (not strictly required, but strongly encouraged):
 
